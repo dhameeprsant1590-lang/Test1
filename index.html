@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Secure Login Demo</title>
+</head>
+<body>
+
+<h2>Login (Security Demo)</h2>
+
+<input type="text" id="user" placeholder="Username"><br><br>
+
+<input type="password" id="pass" placeholder="Password" onkeyup="checkStrength()">
+<p id="strength"></p>
+
+<button onclick="login()">Login</button>
+
+<p id="message"></p>
+
+<script>
+function checkStrength() {
+  let pass = document.getElementById("pass").value;
+  let strength = "Weak";
+
+  if (pass.length > 6) strength = "Medium";
+  if (pass.match(/[A-Z]/) && pass.match(/[0-9]/) && pass.length > 8) {
+    strength = "Strong";
+  }
+
+  document.getElementById("strength").innerText = "Strength: " + strength;
+}
+
+function login() {
+  let user = document.getElementById("user").value;
+  let pass = document.getElementById("pass").value;
+
+  if (user === "" || pass === "") {
+    document.getElementById("message").innerText = "⚠️ Fill all fields!";
+  } else {
+    document.getElementById("message").innerText = "✅ Login simulation successful (no data stored)";
+  }
+}
+</script>
+
+</body>
+</html>
